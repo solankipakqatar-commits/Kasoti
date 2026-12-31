@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-noir: #090b10;
+  --color-stage: #0e1118;
+  --color-surface: #131722;
+  --color-surface-elevated: #191f2d;
+  --color-ivory: #f5f1e8;
+  --color-pewter: #9ba3b4;
+  --color-gold: #d4a853;
+  --color-gold-bright: #e8c574;
+  --color-gold-muted: #9e7a32;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #090b10;
+    color: #f5f1e8;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-backdrop {
+  background-color: #090b10;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(212, 168, 83, 0.11), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 95%, rgba(212, 168, 83, 0.05), transparent 70%);
+}
+
+.gold-hairline {
+  border-color: rgba(212, 168, 83, 0.24);
+}
+
+.subtle-hairline {
+  border-color: rgba(245, 241, 232, 0.08);
+}
+
+@keyframes modalRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes counterPop {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmerDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(140px) rotate(220deg);
+  }
+}
+
+.animate-modal-rise {
+  animation: modalRise 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-slide {
+  animation: toastSlide 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-counter-pop {
+  animation: counterPop 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-shimmer-drop {
+  animation: shimmerDrop 2200ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-rise,
+  .animate-toast-slide,
+  .animate-counter-pop,
+  .animate-shimmer-drop {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KASAUTI",
+  "description": "Private real-time multiplayer 20-questions guessing game exclusively for our department's eight team members.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
